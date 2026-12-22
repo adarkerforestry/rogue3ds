@@ -23,7 +23,18 @@ like on Unix.
 
 ## Installing
 
-You need a 3DS that runs homebrew. Unpack `rogue-3ds.zip` onto its SD card and start Rogue from the Homebrew Launcher.
+You need a 3DS that runs homebrew. There are two ways to install Rogue, and both put it in the Homebrew Launcher.
+
+**With a QR code:** on the 3DS, open [FBI](https://github.com/Steveice10/FBI/releases), choose Remote Install, then
+Scan QR Code, and point the camera at this:
+
+![QR code for the newest rogue.3dsx](docs/images/qr.png)
+
+It always downloads the newest version. To update, scan it again. Your save, scores and options stay as they are.
+
+**With the SD card in a computer:** unpack `rogue-3ds.zip` from the
+[newest release](https://github.com/adarkerforestry/rogue3ds/releases/latest) onto it.
+
 It was made and tested on a New 3DS XL. Nobody has tried it on an original 3DS yet.
 
 ## Controls

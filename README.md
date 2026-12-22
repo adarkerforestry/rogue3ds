@@ -1,14 +1,4 @@
-```
----------------------------------------
-|                                     |
-|  RRRR    OOO    GGGG  UU UU  EEEEE  |
-|  RR RR  OO OO  GG     UU UU  EE     |
-|  RRRR   OO OO  GG GG  UU UU  EEEE   |
-|  RR RR  OO OO  GG GG  UU UU  EE     |
-|  RR RR   OOO    GGGG   UUU   EEEEE  |
-|                                     |
----------------------------------------
-```
+<img src="docs/images/title.png" width="400" alt="ROGUE, spelled in letters on the title screen">
 
 # Rogue for the Nintendo 3DS
 
@@ -31,6 +21,9 @@ Scan QR Code, and point the camera at this:
 ![QR code for the newest rogue.3dsx](docs/images/qr.png)
 
 It always downloads the newest version. To update, scan it again. Your save, scores and options stay as they are.
+
+If the download stops or shows an error, press B and scan the code again. Rogue won't start until a scan finishes, but
+your save is safe.
 
 **With the SD card in a computer:** unpack `rogue-3ds.zip` from the
 [newest release](https://github.com/adarkerforestry/rogue3ds/releases/latest) onto it.

@@ -1,0 +1,100 @@
+#include "rogue_port.h"
+
+/* A page a topic, in the order a new player needs them. What the options do is said where they are
+ * chosen. */
+const ManualPage rogue_manual[] = {
+    { "The goal", "The Amulet of Yendor lies on level 26 of the Dungeons of Doom, or deeper. Find "
+                  "it and carry it back up "
+                  "to the surface.\n\n"
+                  "Gold is your score. Pick up all you can. If you die, you lose a tenth of it. If "
+                  "you get out with the "
+                  "Amulet, everything you carry is sold and added to it.\n\n"
+                  "The dungeon is different every game, and you have one life." },
+    { "Controls", "D-pad, Circle Pad  walk or attack\n"
+                  "B + direction      run\n"
+                  "L + direction      keep attacking\n"
+                  "A                  rest, or go down\n"
+                  "                   stairs\n"
+                  "X                  search\n"
+                  "Y                  Items tab\n"
+                  "START              Menu tab\n\n"
+                  "Hold A to rest until you're healed. Hold X to keep searching.\n\n"
+                  "When a message is waiting, any button continues. A direction also moves you or "
+                  "attacks. When Rogue asks "
+                  "a question, the answers are on the bottom screen. B cancels." },
+    { "The screens",
+      "The top screen shows the dungeon around you. The bottom has the latest message, a map of "
+      "the level and "
+      "your status:\n\n"
+      "HP     health, and its maximum\n"
+      "Str    strength, and its maximum\n"
+      "Arm    armor. Higher is better\n"
+      "Exp    experience level and points\n"
+      "$      gold\n\n"
+      "Touch Map to see the map without your status, and Panel to bring it back.\n\n"
+      "The tabs are along the bottom. Touch one to open it, and touch it again or press B to close "
+      "it. L and R "
+      "switch tabs. Time stands still while a tab is open.\n\n"
+      "In the Info tab, Log has what Rogue has told you, and What's that? tells you "
+      "what a symbol on the screen is. The Menu tab has the display and game options, with a"
+      " line about each." },
+    { "Exploring",
+      "Each level has one staircase. It only leads down until you have the Amulet. After that, Go "
+      "up in the Act"
+      " tab takes you back up.\n\n"
+      "Once you've seen the stairs, Go down in the Act tab walks you to them. Any button stops "
+      "you. You won't "
+      "set off while a monster is in sight.\n\n"
+      "You see all of a lit room at once. In a dark room you only see the squares next to you.\n\n"
+      "Doors, passages and traps can be hidden. If you seem stuck, search for a few turns at dead "
+      "ends and "
+      "along walls." },
+    { "Fighting", "Walk into a monster to attack it.\n\n"
+                  "Hold L and press a direction to keep attacking until the monster is dead or its "
+                  "next hit could kill you.\n\n"
+                  "To shoot arrows, wield the bow, then throw the arrows. Zap in the Act tab uses "
+                  "a wand or staff.\n\n"
+                  "Killing monsters gives you experience. At each new experience level you get "
+                  "more health and hit more "
+                  "often." },
+    { "Health and food", "Your health comes back over time, and faster at higher experience "
+                         "levels. It barely comes back while "
+                         "you're fighting.\n\n"
+                         "You need to eat. Eat soon when you're Hungry. If you're Weak, eat now or "
+                         "you'll start to faint. Resting "
+                         "uses up food too, so don't stay on one level for too long." },
+    { "Items", "Walk over an item to pick it up.\n\n"
+               "In the Items tab, choose an item and then what to do with it. The Act tab is the "
+               "other way around: "
+               "action first.\n\n"
+               "The Gear tab is for weapons, armor and rings. The left side lists what you can "
+               "use. Choose something to "
+               "put it on or wield it. The right side lists what you're using. Choose armor or a "
+               "ring to take it off.\n\n"
+               "You don't know what a potion, scroll, wand, staff or ring does until you've used "
+               "it. If you have a "
+               "guess, choose the item and then Name to write it down. Discoveries in the Info tab "
+               "lists what you know "
+               "so far.\n\n"
+               "Some items are cursed, and you can't take those off." },
+    { "Saving", "Choose Save and quit in the Menu tab. Rogue also saves when you close it from the "
+                "HOME Menu, when you "
+                "reach a new level, and about once a minute.\n\n"
+                "There's one saved game. It's deleted when you die, win, give up or start a new "
+                "game, so you can't go "
+                "back to undo a mistake.\n\n"
+                "Give up in the Menu tab ends your game for good." },
+    { "Scores", "Scores on the title screen lists your best games." },
+    { "Credits", "Rogue: Exploring the Dungeons of Doom\n"
+                 "(C) 1980-1983, 1985, 1999 Michael Toy, Ken Arnold and Glenn Wichman. All rights "
+                 "reserved.\n\n"
+                 "Version 5.4.4 is from the Roguelike Restoration Project, with portions by "
+                 "Nicholas J. Kisseberth and "
+                 "David Burren.\n\n"
+                 "The letters are the Atari ST's system font, from a file by ntwk. The boxes are "
+                 "from Spleen by Frederic "
+                 "Cambus.\n\n"
+                 "The licenses are in the LICENSES folder that comes with the program." },
+};
+_Static_assert(sizeof rogue_manual / sizeof *rogue_manual == ROGUE_MANUAL_PAGES,
+               "ROGUE_MANUAL_PAGES is wrong");

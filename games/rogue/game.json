@@ -1,0 +1,19 @@
+{
+  "id": "rogue", "title": "Rogue", "subtitle": "Rogue 5.4.4: Exploring the Dungeons of Doom",
+  "author": "Toy, Arnold and Wichman", "version": "1.1",
+  "icon": { "glyph": "@", "shade": [150, 96, 40], "back": [14, 12, 22] },
+  "sources": ["rogue.c", "items.c", "manual.c", "system.c"],
+  "core": {
+    "sources": ["../../vendor/rogue/*.c"], "exclude": ["mdport.c", "xcrypt.c"], "include": ["../../vendor/rogue"],
+    "defines": ["ALLSCORES", "SCOREFILE=\"rogue.scr\"", "LOCKFILE=\"rogue.lck\""],
+    "per_file": { "main.c": ["-Dmain=rogue_main"] }, "rules": "rules.py"
+  },
+  "package": {
+    "files": {
+      "README.txt": "release/README.txt", "FIXES.md": "release/FIXES.md",
+      "LICENSES/Port.txt": "release/LICENSE", 
+      "LICENSES/Rogue.txt": "../../vendor/rogue/LICENSE.TXT", "LICENSES/AtariST.txt": "../../vendor/atarist/LICENSE",
+      "LICENSES/Spleen.txt": "../../vendor/spleen/LICENSE", "LICENSES/devkitPro.txt": "release/devkitPro.txt"
+    }
+  }
+}

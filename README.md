@@ -11,9 +11,20 @@ The original game's bugs are repaired, and [FIXES.md](games/rogue/release/FIXES.
 several color modes, the glow can be turned up, down or off, and walls can be drawn as lines like on DOS or as letters
 like on Unix.
 
-## Installing
+You can play Rogue as it comes or build it from source yourself.
 
-You need a 3DS that runs homebrew. There are two ways to install Rogue, and both put it in the Homebrew Launcher.
+- **To play:** [download it](https://github.com/adarkerforestry/rogue3ds/releases/latest/download/rogue-3ds.zip)
+  and [install it on your 3DS](#play-rogue).
+- **To change the code:** see [Build it from source](#build-it-from-source-optional). Players can skip that part.
+
+<a id="installing"></a>
+
+## Play Rogue
+
+**[Download Rogue](https://github.com/adarkerforestry/rogue3ds/releases/latest/download/rogue-3ds.zip)**, ready to play.
+All you need is a 3DS that runs homebrew.
+
+There are two ways to install it, and both put Rogue in the Homebrew Launcher.
 
 **With a QR code:** on the 3DS, open [FBI](https://github.com/Steveice10/FBI/releases), choose Remote Install, then
 Scan QR Code, and point the camera at this:
@@ -25,8 +36,9 @@ It always downloads the newest version. To update, scan it again. Your save, sco
 If the download stops or shows an error, press B and scan the code again. Rogue won't start until a scan finishes, but
 your save is safe.
 
-**With the SD card in a computer:** unpack `rogue-3ds.zip` from the
-[newest release](https://github.com/adarkerforestry/rogue3ds/releases/latest) onto it.
+**With the SD card in a computer:** unpack the
+[download](https://github.com/adarkerforestry/rogue3ds/releases/latest/download/rogue-3ds.zip) onto the card, so that
+its `3ds` folder joins the one that's already there. Put the card back, and start Rogue from the Homebrew Launcher.
 
 It was made and tested on a New 3DS XL. Nobody has tried it on an original 3DS yet.
 
@@ -44,10 +56,13 @@ It was made and tested on a New 3DS XL. Nobody has tried it on an original 3DS y
 
 Hold A to rest until you're healed, or X to keep searching. The rest is in the manual on the title screen.
 
-## Building
+## Build it from source (optional)
 
-You need Python 3 and [devkitPro](https://devkitpro.org/wiki/Getting_Started) with the `3ds-dev` group, and `DEVKITPRO`
-set to its folder. The first command makes `build/rogue/rogue.3dsx`, and the second makes `build/rogue/rogue-3ds.zip`.
+This is only for people who want to change Rogue's code. If you just want to play, use the download above.
+
+To build your own copy, you need Python 3 and [devkitPro](https://devkitpro.org/wiki/Getting_Started) with the
+`3ds-dev` group, and `DEVKITPRO` set to its folder. The first command makes `build/rogue/rogue.3dsx`, and the second
+makes `build/rogue/rogue-3ds.zip`.
 
 ```
 python tools/build.py games/rogue/game.json

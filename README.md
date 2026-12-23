@@ -1,4 +1,4 @@
-<img src="docs/images/title.png" width="400" alt="ROGUE, spelled in letters on the title screen">
+<img src="docs/images/title.gif" width="400" alt="ROGUE, spelled in neon letters that sway from side to side on the title screen">
 
 # Rogue for the Nintendo 3DS
 

@@ -3,6 +3,7 @@
 python rules.py OUTPUT_FOLDER     python rules.py --list (a list of the fixes)
 
 Each fix only acts while dc_fixed is set. Without it the code does exactly what the original does.
+The one exception is the timers in a save: there the original can only crash.
 When a fix changes what a game does, raise .fixes in rogue.c: saves keep the number they were made with.
 """
 import pathlib
@@ -103,6 +104,57 @@ FIXES = [
      "It only remembers items that were used up from a stack, and says \"you ran out\" for anything else.",
      ("pack.c", "\t    else \n\t\treturn obj;\n",
       "\t    else \n\t    {\n\t\tif (dc_fixed)\n\t\t    last_pick = obj;\n\t\treturn obj;\n\t    }\n")),
+    (BUG, "A game saved while you're hallucinating, levitating or sensing monsters goes on after loading.",
+     "The timers of these three have no number in the save. After loading, the game runs a function that isn't there"
+     " and crashes.",
+     ("state.c", "        else if (d_list[i].d_func == NULL)\n            func = 0;",
+      "        else if (d_list[i].d_func == visuals)\n            func = 10;\n"
+      "        else if (d_list[i].d_func == come_down)\n            func = 11;\n"
+      "        else if (d_list[i].d_func == (void (*)()) turn_see)\n            func = 12;\n"
+      "        else if (d_list[i].d_func == land)\n            func = 13;\n"
+      "        else if (d_list[i].d_func == NULL)\n            func = 0;"),
+     ("state.c", "        switch(func)\n        {\n            case 1: d_list[i].d_func = rollwand;",
+      """        /* A save from before the fix says -1 for all four: find out which it was. */
+        if (func == -1 && d_list[i].d_time < 0)
+            func = 10;
+        else if (func == -1 && d_list[i].d_arg)
+            func = 12;
+        else if (func == -1)
+            func = on(player, ISHALU) && (!on(player, ISLEVIT) || d_list[i].d_time > 2 * HEALTIME) ? 11 : 13;
+
+        switch(func)
+        {
+            case 10: d_list[i].d_func = visuals;
+                    break;
+            case 11: d_list[i].d_func = come_down;
+                    break;
+            case 12: d_list[i].d_func = (void (*)()) turn_see;
+                    break;
+            case 13: d_list[i].d_func = land;
+                    break;
+            case 1: d_list[i].d_func = rollwand;"""),
+     # The original does this once, after the loop, to whatever comes behind the table.
+     ("state.c", """                    break;
+        }
+    }
+
+    if (d_list[i].d_func == NULL)
+    {
+        d_list[i].d_type = 0;
+        d_list[i].d_arg = 0;
+        d_list[i].d_time = 0;
+    }
+""", """                    break;
+        }
+
+        if (d_list[i].d_func == NULL)
+        {
+            d_list[i].d_type = 0;
+            d_list[i].d_arg = 0;
+            d_list[i].d_time = 0;
+        }
+    }
+""")),
     (COMFORT, "Trying something you can't do doesn't cost a turn. This covers a third ring, no ring to take off, nothing"
      " here to pick up, a fight around a corner, something already in use.",
      "All of these give the monsters a turn.",

@@ -106,6 +106,8 @@ class Build:
                             self.header_text = "BUILD_ID"
 
     def build_id(self):
+        if not (self.root / ".git").exists():       # a downloaded copy has no commit to name
+            return "source"
         words = [self.must(["git", "-C", self.root, "rev-parse", "--short", "HEAD"]).strip()]
         places = [p for p in ("engine", "compat", "tools", "games", "vendor") if (self.root / p).exists()]
         if self.must(["git", "-C", self.root, "status", "--porcelain", "--", *places]).strip():

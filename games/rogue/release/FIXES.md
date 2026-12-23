@@ -26,6 +26,7 @@ games/rogue/rules.py --list` prints this list.
 - With short messages, "direction:" is shown. Before: The game waits for a direction without telling you. (misc.c)
 - A potion of magic detection also finds what monsters carry on an otherwise empty level. Before: If there's nothing on the floor, it doesn't check the monsters. (potions.c)
 - Repeat zaps the same wand again, and repeats any other choice. Before: It only remembers items that were used up from a stack, and says "you ran out" for anything else. (pack.c)
+- A game saved while you're hallucinating, levitating or sensing monsters goes on after loading. Before: The timers of these three have no number in the save. After loading, the game runs a function that isn't there and crashes. (state.c)
 
 ## Comfort
 

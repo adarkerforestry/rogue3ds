@@ -1,6 +1,6 @@
 {
   "id": "rogue", "title": "Rogue", "subtitle": "Rogue 5.4.4: Exploring the Dungeons of Doom",
-  "author": "Toy, Arnold and Wichman", "version": "1.1",
+  "author": "Toy, Arnold and Wichman", "version": "1.1.1",
   "icon": { "glyph": "@", "shade": [150, 96, 40], "back": [14, 12, 22] },
   "sources": ["rogue.c", "items.c", "manual.c", "system.c"],
   "core": {
